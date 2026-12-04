@@ -9,6 +9,82 @@
     
 </head>
 <body>
+<>Java
+
+import java.util.*;
+
+class Solution {
+
+    List<List<String>> result = new ArrayList<>();
+
+    boolean[] cols;
+    boolean[] diagonal1;
+    boolean[] diagonal2;
+
+    public List<List<String>> solveNQueens(int n) {
+
+        cols = new boolean[n];
+        diagonal1 = new boolean[2 * n - 1];
+        diagonal2 = new boolean[2 * n - 1];
+
+        char[][] board = new char[n][n];
+
+        for (char[] row : board) {
+            Arrays.fill(row, '.');
+        }
+
+        backtrack(0, n, board);
+
+        return result;
+    }
+
+    private void backtrack(int row, int n, char[][] board) {
+
+        // Base case: all queens are placed
+        if (row == n) {
+
+            List<String> solution = new ArrayList<>();
+
+            for (char[] r : board) {
+                solution.add(new String(r));
+            }
+
+            result.add(solution);
+            return;
+        }
+
+        // Try placing queen in every column
+        for (int col = 0; col < n; col++) {
+
+            int d1 = row - col + n - 1;
+            int d2 = row + col;
+
+            // Check whether position is safe
+            if (cols[col] ||
+                diagonal1[d1] ||
+                diagonal2[d2]) {
+
+                continue;
+            }
+
+            // 1. Choose
+            board[row][col] = 'Q';
+            cols[col] = true;
+            diagonal1[d1] = true;
+            diagonal2[d2] = true;
+
+            // 2. Explore
+            backtrack(row + 1, n, board);
+
+            // 3. Undo (Backtracking)
+            board[row][col] = '.';
+            cols[col] = false;
+            diagonal1[d1] = false;
+            diagonal2[d2] = false;
+        }
+    }
+}
+
     
    <div class="container">
        <h1>StopWatch</h1>
